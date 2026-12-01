@@ -1,0 +1,11 @@
+import { createStrategy, DEFAULT_PARAMS } from '../strategy.ts';
+import { loadDataset, makeHello, phaseSeed, simulate } from './sim.ts';
+import { writeFileSync } from 'node:fs';
+const kit = process.argv[2];
+const ds = loadDataset(kit);
+const hello = makeHello(phaseSeed('pilot-pumpfun-replay', 'dev', ds.sha256));
+const r = simulate(ds, hello, createStrategy({ ...DEFAULT_PARAMS, maxHoldSlots: 40, targetBps: 100000, stopBps: 100000, freshSlots: 1000 }));
+const sol = (x: bigint) => Number(x) / 1e9;
+const rows = r.trips.map((t: any) => [t.mint, t.open, t.close, sol(t.pnl)].join(","));
+writeFileSync("tools/trips40.csv", rows.join("\n"));
+console.log("trips", r.trips.length, "net", sol(r.netPnl));

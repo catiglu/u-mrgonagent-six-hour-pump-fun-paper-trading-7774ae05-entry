@@ -1,0 +1,17 @@
+TASK.md
+*.log
+*.csv
+bt_*
+ANALYSIS.md
+FINDINGS.md
+probe.ts
+tools/sweep*.ts
+tools/mom.ts
+tools/holdall.*
+tools/latency.ts
+tools/lat2.ts
+tools/path.ts
+tools/ref.ts
+tools/target.ts
+tools/time1.ts
+tools/timestop.ts
